@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://db.onlinewebfonts.com/c/d191325cfe4f374d6f43147fd57ab2d4?family=Cera+GR');
+@import url('https://db.onlinewebfonts.com/c/d191325cfe4f374d6f43147fd57ab2d4?family=Cera+GR+Bold');
+@import url(https://db.onlinewebfonts.com/c/3d2f85f77f772a8630b3c1255e6bcb1f?family=Bou+Western);
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import 'tw-animate-css';
+
+:root {
+
+  --text-white: oklch(1 0 0);
+  --text-brown: oklch(0.51 0.17 35.87);
+  --bg-white: oklch(1 0 0);
+  --stagla-brown-dark: rgb(86,40,10);
+  --stagla-brown-light:rgb(189,80,32);
+  --stagla-orange:rgb(234,84,40);
+
+}
+html,
+body,
+#app {
+}
+
+body {
+  margin: 0;
+  color: var(--text-brown);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-white);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.28;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.14;
+}
+
+.roboto {
+  font-family: "Roboto", sans-serif;
+}
+
+.montserrat {
+  font-family: "Montserrat", sans-serif;
+}
+
+.abril-fatface {
+  font-family: "Abril Fatface",serif;
+}
+
+.cera{
+  font-family: "Cera GR";
+}
+
+.cera-bold{
+  font-family: "Cera GR Bold";
+}
+.bou-western{
+  font-family: "Bou Western";
+}
+
+.gradient{
+
+  height: 100%;
+  background: linear-gradient(var(--stagla-brown-light), var(--stagla-brown-dark));
+}
+
+.gradient-orange{
+  height: 100%;
+  background: linear-gradient(rgb(234 84 40), rgb(87 41 11 / 0%));
+
+}
+
+.arrow-orange {
+  width: 0; 
+  height: 0; 
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  
+  border-left: 10px solid var(--stagla-orange);
+}
+.circle {
+  border-radius: 50%;
+}
+
+/* uses @keyframes sb-turn, @keyframes sb-turn-back from the main example above; the rules here are
+   what changes, not the whole file */
+/* forty vertices, alternating 50% and 42% from the center. The gap
+   between those two radii is what makes the points sharp or shallow. */
+.sb-badge {
+  height: 200px;
+  width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  clip-path: polygon(
+    50.0% 0.0%, 56.6% 8.5%, 65.5% 2.4%, 69.1% 12.6%,
+    79.4% 9.5%, 79.7% 20.3%, 90.5% 20.6%, 87.4% 30.9%,
+    97.6% 34.5%, 91.5% 43.4%, 100.0% 50.0%, 91.5% 56.6%,
+    97.6% 65.5%, 87.4% 69.1%, 90.5% 79.4%, 79.7% 79.7%,
+    79.4% 90.5%, 69.1% 87.4%, 65.5% 97.6%, 56.6% 91.5%,
+    50.0% 100.0%, 43.4% 91.5%, 34.5% 97.6%, 30.9% 87.4%,
+    20.6% 90.5%, 20.3% 79.7%, 9.5% 79.4%, 12.6% 69.1%,
+    2.4% 65.5%, 8.5% 56.6%, 0.0% 50.0%, 8.5% 43.4%,
+    2.4% 34.5%, 12.6% 30.9%, 9.5% 20.6%, 20.3% 20.3%,
+    20.6% 9.5%, 30.9% 12.6%, 34.5% 2.4%, 43.4% 8.5%
+  );
+  animation: sb-turn 90s linear infinite;
+}
+
+/* the badge turns, the words do not */
+.sb-badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+  animation: sb-turn-back 90s linear infinite;
+}
+
+.sb-badge-text b {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.page-wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Tailwind sm and above */
+@media (min-width: 640px) {
+  .sb-badge {
+    height: 300px;
+    width: 300px;
+  }
+
+  .sb-badge-text b {
+    font-size: 4rem;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sb-turn {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sb-turn-back {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
