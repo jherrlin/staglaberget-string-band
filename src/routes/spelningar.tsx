@@ -9,7 +9,7 @@ function RouteComponent() {
   return (
     <div className="flex-1 flex flex-col items-center py-16 px-8 gradient">
       <div className="rise-in w-full max-w-4xl">
-        <h2 className="montsserat text-6xl font-extrabold text-white">
+        <h2 className="montsserat text-5xl font-extrabold text-white">
           Spelschema
         </h2>
 
@@ -17,7 +17,7 @@ function RouteComponent() {
           {gigs.toReversed().map((gig, i) => (
             <article
               key={i}
-              className="rise-in rounded-2xl p-3"
+              className="rise-in rounded-2xl mb-3 mt-3"
               style={{ animationDelay: `${i * 90 + 80}ms` }}
             >
               <h3 className="mb-1 text-base font-extrabold montserrat text-white text-xl">
