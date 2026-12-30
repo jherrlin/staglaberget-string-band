@@ -14,7 +14,7 @@ function RouteComponent() {
         </h2>
 
         <section className="mt-4 text-lg text-white montserrat">
-          Bokningsförfrågningar skickas til:
+          Bokningsförfrågningar skickas till:
           <br />
           <b>staglabergetstringband@gmail.com</b>
           <br />
