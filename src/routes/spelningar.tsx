@@ -50,7 +50,7 @@ function RouteComponent() {
         {error ? (
           <p className="mt-4 text-lg text-white montserrat">
             Spelschemat kunde inte laddas just nu. Försök igen om en stund eller
-            följ oss på Instagram.
+            följ oss på Instagram eller Facebook.
           </p>
         ) : (
           <>

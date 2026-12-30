@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { fetchGigs, formatGigDate, formatGigTime } from "#/features/gigs/api";
 import { GIGS_STALE_TIME, useLiveGigs } from "#/features/gigs/useLiveGigs";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "#/lib/social";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchGigs(),
@@ -22,19 +23,32 @@ function App() {
             className="mx-auto max-h-60 sm:max-h-100"
           />
 
-          <a
-            href="https://www.instagram.com/staglabergetstringband/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="ml-4 circle w-14 h-14 sm:h-18 sm:w-18 bg-black absolute inset-0 flex items-center justify-center hover:bg-[var(--stagla-orange)] transition-colors duration-300 ">
+          <div className="absolute top-0 left-0 ml-4 flex flex-col gap-3">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="circle w-14 h-14 sm:h-18 sm:w-18 bg-black flex items-center justify-center hover:bg-[var(--stagla-orange)] transition-colors duration-300"
+            >
               <img
                 src="/images/instagram_white.png"
-                alt="Följ Staglaberget Stringband på Instagram"
+                alt="Följ Staglaberget String Band på Instagram"
                 className="h-8 sm:h-10"
               />
-            </div>
-          </a>
+            </a>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="circle w-14 h-14 sm:h-18 sm:w-18 bg-black flex items-center justify-center hover:bg-[var(--stagla-orange)] transition-colors duration-300"
+            >
+              <img
+                src="/images/facebook_white.svg"
+                alt="Följ Staglaberget String Band på Facebook"
+                className="h-8 sm:h-10"
+              />
+            </a>
+          </div>
         </section>
       </div>
       <div className="rise-in text-center max-w-4xl">

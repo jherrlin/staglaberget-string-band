@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "#/lib/social";
 
 export const Route = createFileRoute("/boka-oss")({
   component: RouteComponent,
@@ -18,14 +19,25 @@ function RouteComponent() {
           <b>staglabergetstringband@gmail.com</b>
           <br />
           <br />
-          <p> Det går också bra att kontakta oss via Instagram: </p>
+          <p>
+            Det går också bra att kontakta oss via Instagram eller Facebook:
+          </p>
           <a
-            href="https://www.instagram.com/staglabergetstringband/"
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-white underline"
           >
-            staglabergetstringband
+            Instagram: staglabergetstringband
+          </a>
+          <br />
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white underline"
+          >
+            Facebook: Staglaberget String Band
           </a>
         </section>
       </div>

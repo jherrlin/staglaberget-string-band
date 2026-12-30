@@ -6,6 +6,10 @@ Småland.
 
 *Live site:* https://staglaberget-string-band.se/
 
+Social media (links are defined in =src/lib/social.ts=):
+- Instagram: https://www.instagram.com/staglabergetstringband/
+- Facebook: https://www.facebook.com/profile.php?id=61597121625039
+
 The site is in Swedish and has four pages:
 
 | Route         | File                        | Content                              |
@@ -45,6 +49,7 @@ static host.
     ├── router.tsx           Router setup
     ├── styles.css           Tailwind + site-specific CSS
     ├── components/          Header, Footer, 404, ThemeToggle (unused)
+    ├── lib/social.ts        Instagram and Facebook URLs
     └── features/
         ├── mainmenu/        Burger button and full screen menu
         └── gigs/
