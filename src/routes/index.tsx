@@ -1,9 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import gigs from "../features/gigs/data/gigs.json";
+import { fetchGigs, formatGigDate, formatGigTime } from "#/features/gigs/api";
+import {
+  GIGS_STALE_TIME,
+  useRefreshStaleGigs,
+} from "#/features/gigs/useRefreshStaleGigs";
 
-export const Route = createFileRoute("/")({ component: App });
+export const Route = createFileRoute("/")({
+  loader: () => fetchGigs(),
+  staleTime: GIGS_STALE_TIME,
+  component: App,
+});
 
 function App() {
+  const { upcoming, fetchedAt } = Route.useLoaderData();
+  useRefreshStaleGigs(fetchedAt);
+
   return (
     <div className="flex flex-col items-center">
       <div className="gradient w-full">
@@ -85,20 +96,21 @@ function App() {
         <h2 className="text-2xl text-white bg-black font-extrabold text-center montserrat italic p-2 w-full uppercase mb-2 mt-2">
           Aktuella spelningar
         </h2>
-        <section className="grid gap-2 sm:grid-cols-2 mb-2">
-          {gigs
-            .toReversed()
-            .slice(0, 4)
-            .map((gig, i) => (
-              // your JSX
+        {upcoming.length > 0 ? (
+          <section className="grid gap-2 sm:grid-cols-2 mb-2">
+            {upcoming.slice(0, 4).map((gig, i) => (
               <article
-                key={i}
+                key={gig.id}
                 className="rise-in rounded-2xl p-3"
                 style={{ animationDelay: `${i * 90 + 80}ms` }}
               >
                 <h3 className="mb-1 text-base font-extrabold montserrat text-[var(--stagla-orange)] text-center">
-                  {gig.venue} {gig.city} - {gig.date}
+                  {gig.venue} {gig.city}
                 </h3>
+                <p className="m-0 text-sm text-center montserrat text-black font-bold first-letter:uppercase">
+                  {formatGigDate(gig.date)}
+                  {formatGigTime(gig) && `, ${formatGigTime(gig)}`}
+                </p>
 
                 {gig.description && (
                   <p className="m-0 text-sm text-center montserrat text-black">
@@ -107,7 +119,18 @@ function App() {
                 )}
               </article>
             ))}
-        </section>
+          </section>
+        ) : (
+          <p className="rise-in p-3 mb-2 text-center montserrat text-black">
+            Inga inbokade spelningar just nu.{" "}
+            <Link
+              to="/boka-oss"
+              className="font-extrabold text-[var(--stagla-orange)]"
+            >
+              Boka oss!
+            </Link>
+          </p>
+        )}
         <section className="rise-in flex flex-row items-center justify-center bg-white text-center px-2 py-2 sm:px-2 sm:py-2 text-[var(--stagla-orange)] montserrat">
           <Link
             to="/spelningar"

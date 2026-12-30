@@ -8,6 +8,10 @@ import { defineConfig } from "vite";
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // Listen on all interfaces. Needed for the prerender step in Docker, where
+  // "localhost" would otherwise bind to ::1 only while the prerenderer
+  // connects to 127.0.0.1. Also makes `npm run preview` reachable from the host.
+  preview: { host: true },
   plugins: [
     devtools(),
     tailwindcss(),

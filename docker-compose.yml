@@ -1,0 +1,20 @@
+services:
+  dev:
+    build: .
+    image: staglaberget-dev
+    ports:
+      - "3000:3000"
+      - "42069:42069"
+    volumes:
+      # Live-mount the source for hot reload...
+      - .:/app
+      # ...but keep the container's own node_modules (Linux binaries for
+      # esbuild, lightningcss, rolldown etc.) instead of the host's.
+      - node_modules:/app/node_modules
+    environment:
+      # Makes file watching reliable on Docker Desktop (macOS/Windows).
+      - CHOKIDAR_USEPOLLING=true
+    init: true
+
+volumes:
+  node_modules:
