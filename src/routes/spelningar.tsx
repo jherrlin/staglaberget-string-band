@@ -5,10 +5,7 @@ import {
   formatGigTime,
   type Gig,
 } from "#/features/gigs/api";
-import {
-  GIGS_STALE_TIME,
-  useRefreshStaleGigs,
-} from "#/features/gigs/useRefreshStaleGigs";
+import { GIGS_STALE_TIME, useLiveGigs } from "#/features/gigs/useLiveGigs";
 
 export const Route = createFileRoute("/spelningar")({
   loader: () => fetchGigs(),
@@ -40,8 +37,8 @@ function GigList({ gigs }: { gigs: Gig[] }) {
 }
 
 function RouteComponent() {
-  const { upcoming, past, fetchedAt, error } = Route.useLoaderData();
-  useRefreshStaleGigs(fetchedAt);
+  const { upcoming, past, fetchedIn, error } = Route.useLoaderData();
+  useLiveGigs(fetchedIn);
 
   return (
     <div className="flex-1 flex flex-col items-center py-16 px-8 gradient">

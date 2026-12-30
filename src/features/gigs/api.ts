@@ -35,8 +35,8 @@ export type Gig = {
 export type GigsData = {
   upcoming: Gig[]; // soonest first
   past: Gig[]; // most recent first
-  /** ms timestamp of when the data was fetched, 0 if the fetch failed. */
-  fetchedAt: number;
+  /** "server" = fetched at build time (prerender), "browser" = fetched live. */
+  fetchedIn: "server" | "browser";
   error: boolean;
 };
 
@@ -70,6 +70,7 @@ function toGig(g: ApiGig): Gig {
 }
 
 export async function fetchGigs(): Promise<GigsData> {
+  const fetchedIn = typeof window === "undefined" ? "server" : "browser";
   try {
     const res = await fetch(GIGS_API_URL);
     if (!res.ok) throw new Error(`Gigs API responded ${res.status}`);
@@ -80,12 +81,12 @@ export async function fetchGigs(): Promise<GigsData> {
     return {
       upcoming: gigs.filter((g) => !g.past),
       past: gigs.filter((g) => g.past).reverse(),
-      fetchedAt: Date.now(),
+      fetchedIn,
       error: false,
     };
   } catch (e) {
     console.error("Could not fetch gigs", e);
-    return { upcoming: [], past: [], fetchedAt: 0, error: true };
+    return { upcoming: [], past: [], fetchedIn, error: true };
   }
 }
 

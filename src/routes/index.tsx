@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { fetchGigs, formatGigDate, formatGigTime } from "#/features/gigs/api";
-import {
-  GIGS_STALE_TIME,
-  useRefreshStaleGigs,
-} from "#/features/gigs/useRefreshStaleGigs";
+import { GIGS_STALE_TIME, useLiveGigs } from "#/features/gigs/useLiveGigs";
 
 export const Route = createFileRoute("/")({
   loader: () => fetchGigs(),
@@ -12,8 +9,8 @@ export const Route = createFileRoute("/")({
 });
 
 function App() {
-  const { upcoming, fetchedAt } = Route.useLoaderData();
-  useRefreshStaleGigs(fetchedAt);
+  const { upcoming, fetchedIn } = Route.useLoaderData();
+  useLiveGigs(fetchedIn);
 
   return (
     <div className="flex flex-col items-center">

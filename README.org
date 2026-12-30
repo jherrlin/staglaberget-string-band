@@ -49,7 +49,7 @@ static host.
         ├── mainmenu/        Burger button and full screen menu
         └── gigs/
             ├── api.ts                  Fetches and formats gigs from the API
-            ├── useRefreshStaleGigs.ts  Refetches in the browser if data is old
+            ├── useLiveGigs.ts          Fetches gigs live when a visitor arrives
             └── data/gigs.json          Extra descriptions for gigs (by date)
 #+end_example
 
@@ -157,7 +157,7 @@ directly.
 
 ** How the site uses it (=src/features/gigs/api.ts=)
 
-- =fetchGigs()= fetches the API and returns ={ upcoming, past, fetchedAt, error }=.
+- =fetchGigs()= fetches the API and returns ={ upcoming, past, fetchedIn, error }=.
   - =upcoming=: gigs with =past: false=, soonest first.
   - =past=: gigs with =past: true=, most recent first.
   - =venue= is split on the last comma: ="Tyrolen, Blädinge"= becomes venue
@@ -180,18 +180,22 @@ directly.
 
 ** Keeping a static site up to date
 
+Gigs are loaded live from manage-a-band every time a visitor enters the site.
 Both routes load gigs with a TanStack Router =loader=:
 
 1. At build time the prerenderer runs the loader, so the static HTML already
-   contains the gigs (good for SEO and for visitors without JavaScript).
-2. When a visitor navigates between pages in the browser, the loader runs
-   in the browser and calls the API directly (cached for 5 minutes,
-   =GIGS_STALE_TIME=).
-3. When a page is opened directly from the static host, its data is from the
-   last build. =useRefreshStaleGigs= checks =fetchedAt= and, if the data is
-   older than 5 minutes (or the build-time fetch failed), re-runs the loaders
-   in the browser. New gigs show up, and gigs move from "Kommande" to
-   "Tidigare", without a redeploy.
+   contains the gigs as a first version (good for SEO and for visitors
+   without JavaScript). This data is marked =fetchedIn: "server"=.
+2. When a visitor opens the site, =useLiveGigs= sees that the page holds
+   build-time data and re-runs the loaders in the browser. The browser calls
+   the API directly and the list is replaced with the live gigs
+   (=fetchedIn: "browser"=). The build-time list stays visible until the
+   fresh data arrives.
+3. When the visitor then navigates between pages, the loader runs in the
+   browser. Its result is reused for 5 minutes (=GIGS_STALE_TIME=).
+
+New gigs show up, and gigs move from "Kommande" to "Tidigare", without a
+redeploy.
 
 * Deploy
 
